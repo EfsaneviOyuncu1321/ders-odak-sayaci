@@ -1,0 +1,14 @@
+:root { --ink:#1e2a44; --paper:#f9f7f1; --blue:#3867d6; --mint:#b9efd8; --line:#d8d6cf; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--ink); font:16px/1.5 system-ui,sans-serif; background:linear-gradient(135deg,#e7f1ff,#f9f7f1 45%,#def5e9); }
+.app { width:min(920px,calc(100% - 32px)); margin:0 auto; padding:64px 0 32px; display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.intro { grid-column:1/-1; max-width:610px; }
+h1 { font-size:clamp(2.3rem,6vw,4.5rem); letter-spacing:-.06em; margin:.1em 0; line-height:1; }
+h2 { margin:0; font-size:1.35rem; }.eyebrow { font-size:.75rem; font-weight:750; letter-spacing:.12em; margin:0 0 8px; color:#47617e; }
+.timer-card,.tasks-card { background:rgba(255,255,255,.82); border:1px solid rgba(255,255,255,.9); border-radius:24px; padding:30px; box-shadow:0 15px 45px #315a7a18; }
+.timer-card { text-align:center; } #mode-label { margin:0; color:#47617e; } #timer { display:block; font-size:clamp(4rem,10vw,6.4rem); font-weight:780; letter-spacing:-.07em; margin:10px 0 20px; }
+button { border:1px solid var(--line); background:white; color:var(--ink); border-radius:12px; padding:10px 14px; font:inherit; font-weight:700; cursor:pointer; } button:hover { transform:translateY(-1px); } .primary { background:var(--blue); border-color:var(--blue); color:white; }.controls,.lengths { display:flex; gap:10px; justify-content:center; }.lengths { margin-top:18px; }.length.active { background:var(--mint); border-color:var(--mint); }
+.card-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; } #progress { background:var(--mint); padding:4px 9px; border-radius:999px; font-size:.85rem; font-weight:750; }
+form { display:flex; gap:8px; } input { min-width:0; flex:1; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font:inherit; } ul { list-style:none; padding:0; margin:18px 0 0; } li { display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); } li span { flex:1; } li.done span { text-decoration:line-through; color:#758092; } .delete { padding:4px 9px; color:#a04444; }
+footer { text-align:center; padding:8px 16px 32px; color:#526277; font-size:.9rem; }.sr-only { position:absolute; left:-9999px; }
+@media (max-width:650px) { .app { grid-template-columns:1fr; padding-top:40px; }.timer-card,.tasks-card { padding:24px; } }

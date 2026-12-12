@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Basit, tarayıcıda çalışan bir Pomodoro ve görev takip aracı." />
+    <title>Ders Odak Sayacı</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="intro">
+        <p class="eyebrow">AÇIK KAYNAK ÖĞRENCİ ARACI</p>
+        <h1>Ders Odak Sayacı</h1>
+        <p>Görevini seç, 25 dakika odaklan ve küçük ilerlemeleri görünür kıl.</p>
+      </section>
+
+      <section class="timer-card" aria-label="Pomodoro sayacı">
+        <p id="mode-label">Odaklanma turu</p>
+        <output id="timer" aria-live="polite">25:00</output>
+        <div class="controls">
+          <button id="start" class="primary">Başlat</button>
+          <button id="reset">Sıfırla</button>
+        </div>
+        <div class="lengths" aria-label="Süre seçimi">
+          <button class="length active" data-minutes="25">25 dk</button>
+          <button class="length" data-minutes="15">15 dk</button>
+          <button class="length" data-minutes="5">5 dk</button>
+        </div>
+      </section>
+
+      <section class="tasks-card" aria-labelledby="tasks-title">
+        <div class="card-heading">
+          <div>
+            <p class="eyebrow">BUGÜN</p>
+            <h2 id="tasks-title">Görevlerim</h2>
+          </div>
+          <span id="progress">0 / 0</span>
+        </div>
+        <form id="task-form">
+          <label class="sr-only" for="task-input">Yeni görev</label>
+          <input id="task-input" maxlength="90" placeholder="Örn. Matematik ödevini bitir" required />
+          <button class="primary" type="submit">Ekle</button>
+        </form>
+        <ul id="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+    <footer>Verilerin yalnızca tarayıcında saklanır. Katkılar ve fikirler hoş geldin!</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
